@@ -1,0 +1,23 @@
+[project]
+name = "mitiget-audit-workflow"
+version = "1.0.0"
+description = "Mitiget GRC backend assessment – Challenge 4: audit finding to corrective action workflow"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+python_files = ["test_*.py"]
+addopts = "-q --strict-markers"
+filterwarnings = ["ignore::DeprecationWarning", "ignore:No directory at:UserWarning"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["*/migrations/0001_initial.py", "*/migrations/0002_initial.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "DJ", "SIM"]
+ignore = ["B904"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["apps", "config"]

@@ -1,0 +1,16 @@
+# Runtime dependencies (versions tested together)
+Django==5.2.20
+djangorestframework==3.18.3
+djangorestframework-simplejwt==5.5.1
+drf-spectacular==0.30.0
+drf-spectacular-sidecar==2026.10.1
+django-filter==26.2
+django-environ==0.14.0
+psycopg[binary]==3.3.9
+whitenoise==6.12.0
+httpx==0.29.0
+
+# ASGI server – works on Windows, macOS and Linux
+uvicorn==0.54.0
+# WSGI server – Linux/macOS only (used in Docker). Skipped automatically on Windows.
+gunicorn==27.0.1; sys_platform != "win32"

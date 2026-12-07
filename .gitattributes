@@ -1,0 +1,6 @@
+# Keep Unix line endings for files that run inside Linux containers / CI,
+# even when the repo is cloned on Windows.
+* text=auto
+*.sh text eol=lf
+Dockerfile text eol=lf
+*.yml text eol=lf

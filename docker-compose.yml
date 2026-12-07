@@ -1,0 +1,44 @@
+# One command to run PostgreSQL + the API (gunicorn):
+#   docker compose up --build
+# Then seed demo data in another terminal:
+#   docker compose exec api python manage.py seed_demo
+# Swagger UI: http://localhost:8000/api/docs/
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: grc
+      POSTGRES_USER: grc
+      POSTGRES_PASSWORD: grc
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U grc -d grc"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DEBUG: "True"
+      SECRET_KEY: docker-dev-secret-change-me
+      DATABASE_URL: postgres://grc:grc@db:5432/grc
+      ALLOWED_HOSTS: localhost,127.0.0.1,0.0.0.0
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_BASE_URL: ${AI_BASE_URL:-https://api.openai.com/v1}
+      AI_MODEL: ${AI_MODEL:-gpt-4o-mini}
+    command: >
+      sh -c "python manage.py migrate --noinput &&
+             gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3 --access-logfile -"
+    ports:
+      - "8000:8000"
+
+volumes:
+  pgdata:
